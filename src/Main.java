@@ -18,9 +18,38 @@ public class Main {
 		System.out.println("YES");
 	}
 	private static boolean rotatable(char c) {
-		if (c=='I' || c=='O' || c=='S' ||c=='H' ||c=='Z' ||c=='X' ||c=='N')
-			return true;
-		return false;
+	    boolean b1 = c != 'I';
+	    boolean b2 = c != 'O';
+	    boolean b3 = c != 'S';
+	    boolean b4 = c != 'H';
+	    boolean b5 = c != 'Z';
+	    boolean b6 = c != 'X';
+	    boolean b7 = c != 'N';
+
+	    return !(b1 && b2 && b3 && b4 && b5 && b6 && b7);
+	}
 	}
 
-}
+
+
+
+/*
+ * algebra system: {operand, operator}
+ * number algebra: {+, -, *, /}
+ *     a + b = b + a
+ *     (a + b) + c = a + (b + c)
+ *     a * (b + c) = a * b + a * c
+ *
+ * boolean algebra: {{true, false}, {!, &&, ||}}
+ *     !!a = a
+ *     a && b = b && a;a || b = b || a
+ *
+ *     (a && b) && c = a && (b && c)
+ *     (a || b) || c = a || (b || c)
+ *
+ *     !(a && b) = !a || !b
+ *     !(a || b) = !a && !b
+ *
+ *     a && (b || c) = (a && b) || (a && c)
+ *     a || (b && c) = (a || b) && (a || c)
+ */
